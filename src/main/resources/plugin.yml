@@ -1,0 +1,7 @@
+name: __BUILD_NAME__
+main: com.zapotichnyi06.__build_name__.Main
+version: 0.1.0
+api: 1.0.0
+author: Zapotichnyi06
+description: Nukkit server build template
+
