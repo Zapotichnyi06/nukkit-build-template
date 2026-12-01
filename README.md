@@ -1,28 +1,27 @@
 # Nukkit Build Template
 
-Шаблон большого Nukkit-плагина со структурой для команд, слушателей, менеджеров, модулей, задач и утилит.
+A template for large-scale Nukkit plugins with a structured architecture for commands, listeners, managers, modules, tasks, and utilities.
 
-## Перед началом
+## Getting Started
 
-1. Переименуйте папку проекта.
-2. Замените все `__BUILD_NAME__` на имя плагина в формате `PascalCase`.
-3. Замените `__build_name__` на имя пакета в нижнем регистре.
-4. При необходимости обновите `group` в `build.gradle` и данные в `plugin.yml`.
-5. Укажите Telegram в `AUTHOR.md`.
+1. Rename the project folder.
+2. Replace all `__BUILD_NAME__` placeholders with your plugin name in `PascalCase`.
+3. Replace `__build_name__` with your lowercase package name.
+4. Update the `group` in `build.gradle` and the metadata in `plugin.yml` if needed.
+5. Add your Telegram username to `AUTHOR.md`.
 
-Команда для поиска плейсхолдеров:
+To find all placeholders, run:
 
 ```bash
 rg '__[A-Z_]+__|__build_name__'
 ```
 
-## Сборка
+## Build
 
-Требуется JDK 21.
+Requires JDK 21.
 
 ```bash
 ./gradlew build
 ```
 
-Готовый JAR появится в `build/libs/`.
-
+The compiled JAR file will be available in `build/libs/`.
