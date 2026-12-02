@@ -103,6 +103,25 @@ AUTHOR.md                   Author/contact details
 
 Only `Main` and `ExampleListener` contain starter code. The other package folders are empty extension points; the template does not supply a module loader or service framework. `Main.getInstance()` exposes the plugin instance set during enable.
 
+## Organize a growing plugin
+
+The package folders are conventions, not an automatic registration system:
+
+| Folder | Suggested responsibility |
+| --- | --- |
+| `commands/` | Parse player or console input and delegate the requested work. |
+| `listeners/` | React to server events and forward them to the relevant feature. |
+| `managers/` | Own shared feature state and coordinate operations. |
+| `modules/` | Group related parts of a larger feature when that separation is useful. |
+| `tasks/` | Hold scheduled work with a clear owner and cancellation path. |
+| `utils/` | Keep small reusable helpers that do not own a feature's lifecycle. |
+
+Start a feature with only the classes it needs. Construct shared dependencies in `Main.onEnable()` and pass them to the commands, listeners, or tasks that use them. Register new listeners explicitly, following the existing `ExampleListener` registration. Declare and connect commands according to the command API you choose; placing a class in `commands/` does not expose a server command.
+
+When adding repeating tasks, files, connections, or other resources, define who owns them and release them during plugin shutdown. Keep that cleanup in `onDisable()` or an explicit shutdown method called from it. Avoid adding a separate module loader until the project actually needs one.
+
+The starter provides folder structure and one listener, so these are extension guidelines rather than features already implemented by the template.
+
 ## Continuous integration
 
 [GitHub Actions](https://github.com/Zapotichnyi06/nukkit-build-template/actions/workflows/build.yml) builds the plugin on Java 21 for pushes to `main`, pull requests, and manual runs. The workflow uses the checked-in Gradle wrapper and publishes the resulting `build/libs/*.jar` files as a **plugin-jars** artifact retained for seven days.
